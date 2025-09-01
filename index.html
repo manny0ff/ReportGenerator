@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESL Parent Feedback Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .form-section {
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4">
+    <div class="container">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">ESL Parent Feedback Generator</h1>
+        <p class="text-center text-gray-600 mb-8">Select the student's age group and fill out the form to generate a feedback report for their parents.</p>
+
+        <form id="feedbackForm" class="space-y-6">
+            <!-- General Information -->
+            <div class="p-6 bg-gray-50 rounded-lg">
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">General Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="studentName" class="block text-sm font-medium text-gray-700">Student's Name</label>
+                        <input type="text" id="studentName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-2" required>
+                    </div>
+                    <div>
+                        <label for="teacherName" class="block text-sm font-medium text-gray-700">Teacher's Name</label>
+                        <input type="text" id="teacherName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-2" required>
+                    </div>
+                    <div>
+                        <label for="date" class="block text-sm font-medium text-gray-700">Date</label>
+                        <input type="date" id="date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-2" required>
+                    </div>
+                    <div>
+                        <label for="ageGroup" class="block text-sm font-medium text-gray-700">Student's Age Group</label>
+                        <select id="ageGroup" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-2" required>
+                            <option value="">-- Select Age Group --</option>
+                            <option value="8-12">8 - 12 years old</option>
+                            <option value="12-16">12 - 16 years old</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form for 8-12 Year Olds -->
+            <div id="form8-12" class="form-section p-6 bg-gray-50 rounded-lg">
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">Feedback for Ages 8-12</h2>
+                <p class="text-sm text-gray-500 mb-6">Focus on foundational skills, engagement, and classroom behavior.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Listening & Pronunciation</label>
+                        <select id="listening8-12" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                            <option value="Excellent">Excellent: Understands instructions and simple conversations well.</option>
+                            <option value="Good">Good: Generally understands instructions and spoken English.</option>
+                            <option value="Satisfactory">Satisfactory: Understands simple instructions but may struggle with more complex sentences.</option>
+                            <option value="Needs Improvement">Needs Improvement: Often requires repetition and extra help to understand basic instructions.</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Speaking & Vocabulary</label>
+                        <select id="speaking8-12" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                            <option value="Excellent">Excellent: Speaks with confidence and uses a good range of vocabulary.</option>
+                            <option value="Good">Good: Willing to speak and can express ideas clearly.</option>
+                            <option value="Satisfactory">Satisfactory: Can express simple ideas but needs encouragement to speak more.</option>
+                            <option value="Needs Improvement">Needs Improvement: Hesitant to speak and has a limited vocabulary.</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Reading Skills</label>
+                        <select id="reading8-12" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                            <option value="Excellent">Excellent: Reads fluently and comprehends texts well.</option>
+                            <option value="Good">Good: Can read independently and understands the main idea.</option>
+                            <option value="Satisfactory">Satisfactory: Reads simple texts with some difficulty and requires help with comprehension.</option>
+                            <option value="Needs Improvement">Needs Improvement: Struggles with reading even simple sentences.</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Writing Skills</label>
+                        <select id="writing8-12" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                            <option value="Excellent">Excellent: Can write well-structured sentences and paragraphs with good spelling.</option>
+                            <option value="Good">Good: Can form simple sentences and convey ideas in writing.</option>
+                            <option value="Satisfactory">Satisfactory: Can write simple words and phrases but struggles with sentence structure.</option>
+                            <option value="Needs Improvement">Needs Improvement: Has significant difficulty with writing and spelling.</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form for 12-16 Year Olds -->
+            <div id="form12-16" class="form-section p-6 bg-gray-50 rounded-lg">
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">Feedback for Ages 12-16</h2>
+                <p class="text-sm text-gray-500 mb-6">Focus on communication skills, critical thinking, and composition.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Listening & Critical Listening</label>
+                        <select id="listening12-16" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                            <option value="Excellent">Excellent: Understands complex topics and can infer meaning from context.</option>
+                            <option value="Good">Good: Understands most conversations and can follow multi-step instructions.</option>
+                            <option value="Satisfactory">Satisfactory: Understands the main points but may miss details in complex discussions.</option>
+                            <option value="Needs Improvement">Needs Improvement: Struggles to follow along in group discussions and requires concepts to be explained simply.</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Speaking & Fluency</label>
+                        <select id="speaking12-16" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                            <option value="Excellent">Excellent: Speaks fluently with confidence, using a wide range of vocabulary and idioms.</option>
+                            <option value="Good">Good: Can participate in discussions and express opinions clearly.</option>
+                            <option value="Satisfactory">Satisfactory: Can express ideas but with frequent hesitations and a limited vocabulary.</option>
+                            <option value="Needs Improvement">Needs Improvement: Hesitant to speak, and vocabulary and grammar limit communication.</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Reading & Text Analysis</label>
+                        <select id="reading12-16" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                            <option value="Excellent">Excellent: Reads and analyzes a wide variety of texts, identifying themes and arguments.</option>
+                            <option value="Good">Good: Can read and understand main ideas in various texts with minimal support.</option>
+                            <option value="Satisfactory">Satisfactory: Reads simple texts but struggles with more complex academic or literary material.</option>
+                            <option value="Needs Improvement">Needs Improvement: Requires significant support to read and understand class texts.</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Writing & Composition</label>
+                        <select id="writing12-16" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                            <option value="Excellent">Excellent: Can write well-structured essays and reports with proper grammar and a strong voice.</option>
+                            <option value="Good">Good: Can write clear and coherent paragraphs and expresses ideas effectively in writing.</option>
+                            <option value="Satisfactory">Satisfactory: Can write short pieces but needs help with organization and grammar.</option>
+                            <option value="Needs Improvement">Needs Improvement: Has significant difficulty organizing ideas and using correct grammar and spelling in writing.</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Sections -->
+            <div class="p-6 bg-gray-50 rounded-lg">
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">Classroom & Social Skills</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Classroom Participation</label>
+                        <select id="participation" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                            <option value="Always">Always: Actively participates in class discussions and activities.</option>
+                            <option value="Often">Often: Regularly participates and is willing to volunteer answers.</option>
+                            <option value="Sometimes">Sometimes: Participates when prompted but is generally quiet.</option>
+                            <option value="Rarely">Rarely: Is very quiet and does not participate in class.</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Effort & Attitude</label>
+                        <select id="effort" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                            <option value="Excellent">Excellent: Consistently gives their best effort and has a positive attitude.</option>
+                            <option value="Good">Good: Shows good effort and is generally positive.</option>
+                            <option value="Satisfactory">Satisfactory: Tries their best but can sometimes be unmotivated.</option>
+                            <option value="Needs Improvement">Needs Improvement: Often lacks effort and needs frequent reminders to stay on task.</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6 bg-gray-50 rounded-lg">
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">Specific Feedback</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label for="strengths" class="block text-sm font-medium text-gray-700">Areas of Strength</label>
+                        <textarea id="strengths" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-2" placeholder="e.g., 'Student is a confident speaker and is not afraid to try new vocabulary.'"></textarea>
+                    </div>
+                    <div>
+                        <label for="growth" class="block text-sm font-medium text-gray-700">Areas for Growth</label>
+                        <textarea id="growth" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-2" placeholder="e.g., 'Student needs to practice using correct past tense verbs.'"></textarea>
+                    </div>
+                    <div>
+                        <label for="recommendations" class="block text-sm font-medium text-gray-700">Recommendations for Parents</label>
+                        <textarea id="recommendations" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-2" placeholder="e.g., 'Encourage your child to watch English cartoons or listen to English songs.'"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-full shadow-lg hover:bg-indigo-700 transition duration-300 ease-in-out">Generate Report</button>
+            </div>
+        </form>
+
+        <!-- Report Output Section -->
+        <div id="reportOutput" class="mt-8 p-6 bg-blue-50 border-2 border-blue-200 rounded-lg shadow-inner hidden">
+            <h2 class="text-xl font-semibold text-blue-800 mb-4">Generated Report</h2>
+            <pre id="reportText" class="whitespace-pre-wrap text-gray-800 font-mono"></pre>
+            <button id="copyButton" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-md shadow-sm hover:bg-blue-700 transition duration-300 ease-in-out">Copy to Clipboard</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ageGroupSelect = document.getElementById('ageGroup');
+            const form8_12 = document.getElementById('form8-12');
+            const form12_16 = document.getElementById('form12-16');
+            const form = document.getElementById('feedbackForm');
+            const reportOutput = document.getElementById('reportOutput');
+            const reportText = document.getElementById('reportText');
+            const copyButton = document.getElementById('copyButton');
+
+            ageGroupSelect.addEventListener('change', (e) => {
+                const ageGroup = e.target.value;
+                form8_12.classList.remove('active');
+                form12_16.classList.remove('active');
+                if (ageGroup === '8-12') {
+                    form8_12.classList.add('active');
+                } else if (ageGroup === '12-16') {
+                    form12_16.classList.add('active');
+                }
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                generateReport();
+            });
+
+            function generateReport() {
+                const studentName = document.getElementById('studentName').value;
+                const teacherName = document.getElementById('teacherName').value;
+                const date = document.getElementById('date').value;
+                const ageGroup = document.getElementById('ageGroup').value;
+
+                let skillsSection = '';
+                if (ageGroup === '8-12') {
+                    skillsSection = `
+Skill-Specific Feedback:
+- Listening & Pronunciation: ${document.getElementById('listening8-12').value}
+- Speaking & Vocabulary: ${document.getElementById('speaking8-12').value}
+- Reading Skills: ${document.getElementById('reading8-12').value}
+- Writing Skills: ${document.getElementById('writing8-12').value}`;
+                } else if (ageGroup === '12-16') {
+                    skillsSection = `
+Skill-Specific Feedback:
+- Listening & Critical Listening: ${document.getElementById('listening12-16').value}
+- Speaking & Fluency: ${document.getElementById('speaking12-16').value}
+- Reading & Text Analysis: ${document.getElementById('reading12-16').value}
+- Writing & Composition: ${document.getElementById('writing12-16').value}`;
+                }
+
+                const participation = document.getElementById('participation').value;
+                const effort = document.getElementById('effort').value;
+                const strengths = document.getElementById('strengths').value;
+                const growth = document.getElementById('growth').value;
+                const recommendations = document.getElementById('recommendations').value;
+
+                const reportContent = `
+Feedback Report for ${studentName}
+
+Date: ${date}
+Teacher: ${teacherName}
+Age Group: ${ageGroup} years old
+
+-- Overall Progress --
+${skillsSection}
+
+-- Classroom & Social Skills --
+- Classroom Participation: ${participation}
+- Effort & Attitude: ${effort}
+
+-- Detailed Comments --
+Areas of Strength:
+${strengths || 'No specific strengths noted at this time.'}
+
+Areas for Growth:
+${growth || 'No specific areas for growth noted at this time.'}
+
+Recommendations for Parents:
+${recommendations || 'No specific recommendations at this time.'}
+
+Thank you for your partnership in your child's education.
+- ${teacherName}
+`;
+
+                reportText.textContent = reportContent;
+                reportOutput.classList.remove('hidden');
+            }
+
+            copyButton.addEventListener('click', () => {
+                const textToCopy = reportText.textContent;
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    const originalText = copyButton.textContent;
+                    copyButton.textContent = 'Copied!';
+                    setTimeout(() => {
+                        copyButton.textContent = originalText;
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy text: ', err);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
